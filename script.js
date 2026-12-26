@@ -37,7 +37,7 @@
     ipv4: {
       pattern: "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b",
       flags: "g",
-      text: "Servers: 192.168.1.10 and 10.0.0.25. Version 1.2.3.4.5 is not an IP.",
+      text: "Servers: 192.168.1.10 and 10.0.0.25. Backup DNS: 8.8.8.8.",
       replacement: "[ip]"
     }
   };
