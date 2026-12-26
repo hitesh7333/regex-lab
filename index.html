@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="A live regex tester with match highlighting, capture groups, and replace preview — all in your browser." />
+  <title>Regex Lab — live regex tester</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span>regex<span class="thin">.lab</span></div>
+      <label class="presets">
+        <span>Examples</span>
+        <select id="presets">
+          <option value="">Load a pattern…</option>
+          <option value="email">Email address</option>
+          <option value="url">URL</option>
+          <option value="date">Date (YYYY-MM-DD)</option>
+          <option value="named">Date with named groups</option>
+          <option value="hex">Hex color</option>
+          <option value="ipv4">IPv4 address</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="editor">
+      <div class="pattern-row">
+        <span class="slash">/</span>
+        <input id="pattern" type="text" spellcheck="false" autocomplete="off" aria-label="Regular expression pattern" placeholder="pattern" />
+        <span class="slash">/</span>
+        <input id="flags" type="text" spellcheck="false" autocomplete="off" aria-label="Flags" placeholder="gim" maxlength="4" />
+      </div>
+      <p class="error" id="error" hidden></p>
+
+      <label class="field-label" for="text">Test string</label>
+      <textarea id="text" spellcheck="false" rows="5" aria-label="Test string"></textarea>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Live matches</h2>
+          <span class="badge" id="matchCount">0 matches</span>
+        </div>
+        <div class="preview" id="preview" aria-label="Highlighted matches"></div>
+        <div class="table-wrap">
+          <table class="matches">
+            <thead>
+              <tr><th>#</th><th>Match</th><th>Index</th><th>Groups</th></tr>
+            </thead>
+            <tbody id="matchRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Replace</h2>
+        </div>
+        <label class="field-label" for="replacement">Replacement &mdash; $1, $&lt;name&gt; supported</label>
+        <input id="replacement" type="text" spellcheck="false" autocomplete="off" aria-label="Replacement string" placeholder="replacement" />
+        <div class="preview" id="replacePreview" aria-label="Text after replacement"></div>
+      </div>
+    </section>
+
+    <p class="hint">Everything runs in your browser. Flags: <b>g</b> global, <b>i</b> ignore case, <b>m</b> multiline, <b>s</b> dotAll, <b>u</b> unicode, <b>y</b> sticky.</p>
+  </main>
+  <script src="matcher.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
